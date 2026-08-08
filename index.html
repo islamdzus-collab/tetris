@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ky">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris — Modern Arcade</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Tetris</h1>
+          <p>Заманбап, караңгы стильдеги аркада оюн</p>
+        </div>
+        <div class="hint-pill">Баскычтар: ← → жылдыруу • ↑ / Space - айлантуу • ↓ - тез түшүрүү</div>
+      </header>
+
+      <main class="game-stage">
+        <section class="game-area">
+          <canvas id="board" width="300" height="600"></canvas>
+
+          <div id="menuOverlay" class="overlay visible">
+            <div class="overlay-card">
+              <h2>Тетриске қош келдіңіз</h2>
+              <p>Ойынды баштоо үчүн кыйынчылыкты тандап, "Оюнду баштоо" баскычын чыкылдатыңыз.</p>
+
+              <div class="difficulty-group">
+                <button class="difficulty-btn active" data-difficulty="easy">Жөнөкөй</button>
+                <button class="difficulty-btn" data-difficulty="medium">Орто</button>
+                <button class="difficulty-btn" data-difficulty="hard">Татаал</button>
+              </div>
+
+              <button id="startButton" class="start-btn">Оюнду баштоо</button>
+            </div>
+          </div>
+
+          <div id="gameOverOverlay" class="overlay">
+            <div class="overlay-card">
+              <h2>Оюн бүттү</h2>
+              <p>Упайыңыз: <span id="finalScore">0</span></p>
+              <button id="restartButton" class="start-btn">Қайта баштоо</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div class="panel-card">
+            <h3>Упай</h3>
+            <p id="score" class="value">0</p>
+          </div>
+
+          <div class="panel-card">
+            <h3>Деңгээл</h3>
+            <p id="level" class="value">1</p>
+          </div>
+
+          <div class="panel-card">
+            <h3>Саптар</h3>
+            <p id="lines" class="value">0</p>
+          </div>
+
+          <div class="panel-card">
+            <h3>Кийинки фигура</h3>
+            <canvas id="nextPiece" width="160" height="160"></canvas>
+          </div>
+
+          <div class="panel-card">
+            <h3>Баскычтар</h3>
+            <ul>
+              <li>← → – жылдыруу</li>
+              <li>↑ / Space – айлантуу</li>
+              <li>↓ – тез түшүрүү</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
